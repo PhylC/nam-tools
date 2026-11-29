@@ -3777,6 +3777,11 @@ p {
   -webkit-overflow-scrolling: touch;
 }
 
+#roi-planner-start,
+#trade-promotion-example {
+  scroll-margin-top: 110px;
+}
+
 .roi-free-line-form {
   display: grid;
   gap: 0.65rem;

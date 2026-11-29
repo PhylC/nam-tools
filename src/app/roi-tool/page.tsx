@@ -53,8 +53,8 @@ export default function RoiToolPage() {
             <a className="button" href="#roi-planner-start">
               Start calculation
             </a>
-            <a className="hero-text-link" href="#promotion-roi-faqs">
-              Check what it calculates
+            <a className="hero-text-link" href="#trade-promotion-example">
+              See a worked promotion
             </a>
           </>
         }
@@ -66,15 +66,16 @@ export default function RoiToolPage() {
         </p>
       </Hero>
       <RoiToolProduct />
-      <section className="shell" aria-labelledby="trade-promotion-example">
+      <section className="shell" id="trade-promotion-example" aria-labelledby="trade-promotion-example-title">
         <article className="card related-card calculator-guide-card">
-          <h2 id="trade-promotion-example">Trade promotion ROI example</h2>
+          <h2 id="trade-promotion-example-title">Trade promotion ROI example</h2>
           <p>All amounts exclude VAT. The example assumes a cost of goods of £2 per unit in both scenarios.</p>
           <ul className="compact-list">
             <li><strong>Baseline.</strong> {Number(roiWorkedExample.baselineUnits).toLocaleString("en-GB")} units at a £{roiWorkedExample.currentInvoice} invoice price bring in £4,000 and generate £2,000 of profit.</li>
             <li><strong>Promotion.</strong> {Number(roiWorkedExample.promoUnits).toLocaleString("en-GB")} units at £{roiWorkedExample.promoInvoice} bring in £4,900. Profit after a £200 fixed fee is £1,900.</li>
           </ul>
           <p>Revenue rises by £900 while profit falls by £100. At the same sales forecast, bringing the fee down to £100 restores baseline profit.</p>
+          <p><a href="#roi-planner-start">Try it in the free planner</a> and select <strong>Load example</strong> to see what happens when you change the fee.</p>
           <p>For a retailer’s paid media proposal, use the <Link href={retailMediaRoasPath}>retail media ROAS and profit calculator</Link>.</p>
         </article>
       </section>
