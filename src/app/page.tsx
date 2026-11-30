@@ -193,17 +193,17 @@ export default function Home() {
     <div className="page-stack home-page">
       <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }]), faqJsonLd(homeFaqs)]} />
       <Hero
-        eyebrow="International commercial planning calculators"
-        title="Make account planning decisions with clearer numbers."
+        eyebrow="Promotion planning for retail account teams"
+        title="Will your retail promotion pay off?"
         actions={
           <>
             <Link className="button" href="/roi-tool">
               Start with the ROI planner
             </Link>
-            <Link className="button button-secondary" href="#tool-chooser">
-              Choose a tool
+            <Link className="button button-secondary" href="/roi-tool#trade-promotion-example">
+              See a worked promotion
             </Link>
-            <Link className="hero-text-link" href="/presentation-templates">Download free PowerPoint templates</Link>
+            <Link className="hero-text-link" href="#tool-chooser">Browse all planning tools</Link>
           </>
         }
         visual={
@@ -247,8 +247,8 @@ export default function Home() {
         }
       >
         <p>
-          Account Planning Tools helps sales teams model ROI, margin, trade support and account conversations across
-          markets without rebuilding spreadsheets every time.
+          Check how sales uplift, retailer funding and margin affect your profit before a buyer meeting.
+          Model one product free, or compare and export scenarios with APT Pro.
         </p>
         <ol className="home-hero-workflow" aria-label="How APT works">
           {heroWorkflowSteps.map((step) => (
