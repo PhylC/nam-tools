@@ -1,5 +1,7 @@
 import {
   getRetailListingPackCheckoutConfig,
+  parseRetailListingPackSource,
+  type RetailListingPackSource,
   retailListingPackAmount,
   retailListingPackPath,
   retailListingPackSku,
@@ -7,10 +9,16 @@ import {
 import { getStripeClient } from "../../../../lib/stripeBilling";
 import { SITE_URL } from "../../../seo";
 
-function returnToPack(status: string) {
+function packReturnPath(status: string, source: RetailListingPackSource | null) {
+  const query = new URLSearchParams({ checkout: status });
+  if (source) query.set("source", source);
+  return `${retailListingPackPath}?${query}`;
+}
+
+function returnToPack(status: string, source: RetailListingPackSource | null = null) {
   return new Response(null, {
     status: 303,
-    headers: { Location: `${retailListingPackPath}?checkout=${status}`, "Cache-Control": "no-store" },
+    headers: { Location: packReturnPath(status, source), "Cache-Control": "no-store" },
   });
 }
 
@@ -25,7 +33,8 @@ export async function POST(request: Request) {
   } catch {
     return returnToPack("confirm");
   }
-  if (form.get("businessAndDelivery") !== "yes") return returnToPack("confirm");
+  const source = parseRetailListingPackSource(form.get("source"));
+  if (form.get("businessAndDelivery") !== "yes") return returnToPack("confirm", source);
 
   const origin = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/$/, "") || SITE_URL;
   try {
@@ -39,7 +48,7 @@ export async function POST(request: Request) {
       price.currency_options
     ) {
       console.error("APT retail listing pack price does not match checkout configuration.");
-      return returnToPack("unavailable");
+      return returnToPack("unavailable", source);
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -49,9 +58,13 @@ export async function POST(request: Request) {
       billing_address_collection: "required",
       adaptive_pricing: { enabled: false },
       automatic_tax: { enabled: config.automaticTax },
-      metadata: { apt_product: retailListingPackSku, uk_business_delivery_consent: "yes" },
-      success_url: `${origin}${retailListingPackPath}?checkout=complete`,
-      cancel_url: `${origin}${retailListingPackPath}?checkout=cancelled`,
+      metadata: {
+        apt_product: retailListingPackSku,
+        uk_business_delivery_consent: "yes",
+        ...(source ? { apt_pack_source: source } : {}),
+      },
+      success_url: `${origin}${packReturnPath("complete", source)}`,
+      cancel_url: `${origin}${packReturnPath("cancelled", source)}`,
     });
 
     if (session.url) {
@@ -65,5 +78,5 @@ export async function POST(request: Request) {
       name: error instanceof Error ? error.name : "Unknown error",
     });
   }
-  return returnToPack("unavailable");
+  return returnToPack("unavailable", source);
 }

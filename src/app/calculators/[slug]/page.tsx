@@ -1,7 +1,6 @@
 import {
   getRetailListingPackCheckoutConfig,
   retailListingPackAmount,
-  retailListingPackPath,
   retailListingPackTitle,
 } from "../../../lib/retailListingPackConfig";
 import { ResourceMethodology } from "../../components/ResourceMethodology";
@@ -19,7 +18,7 @@ import {
   quickCalculators,
   requiredSoaWorkedExampleId,
 } from "../../data/quickCalculators";
-import { CalculatorNextSteps } from "./CalculatorNextSteps";
+import { CalculatorNextSteps, RetailListingPackLink } from "./CalculatorNextSteps";
 
 const retailSellingPriceFaqs = [
   {
@@ -164,6 +163,7 @@ export default async function CalculatorPage({
     .map((id) => getQuickCalculatorById(id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
   const isRetailSellingPrice = calculator.slug === "retail-selling-price-calculator";
+  const showListingPack = isRetailSellingPrice && Boolean(getRetailListingPackCheckoutConfig());
   const isActualRetailerMargin = calculator.slug === "actual-retailer-margin-calculator";
   const pricingExample = pricingExamples[calculator.slug];
   const isRequiredSoa = calculator.slug === "required-soa-calculator";
@@ -218,12 +218,12 @@ export default async function CalculatorPage({
           <div id="calculator">
             <QuickCommercialCalculators
               only={calculator.id}
-              resultAction={isRetailSellingPrice && getRetailListingPackCheckoutConfig() ? (
+              resultAction={showListingPack ? (
                 <div>
                   <p className="tab-summary">Check what the listing could earn after promotions, rebates, delivery and fees.</p>
-                  <Link className="button" href={retailListingPackPath}>
+                  <RetailListingPackLink className="button" source="retail_price_result">
                     Get the {retailListingPackTitle} · £{retailListingPackAmount / 100}
-                  </Link>
+                  </RetailListingPackLink>
                 </div>
               ) : null}
             />
@@ -322,7 +322,7 @@ export default async function CalculatorPage({
                   support needed, then sense-check the full deal in the <Link href="/roi-tool">Promotion ROI Planner</Link>.
                 </p>
               </article>
-              <CalculatorNextSteps />
+              <CalculatorNextSteps showListingPack={showListingPack} />
             </>
           ) : null}
         </div>

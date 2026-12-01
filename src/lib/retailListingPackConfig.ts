@@ -4,6 +4,12 @@ export const retailListingPackFilename = "Retail Listing Decision Pack.xlsx";
 export const retailListingPackAmount = 2900;
 export const retailListingPackSku = "apt-retail-listing-pack-v1";
 
+export type RetailListingPackSource = "retail_price_result" | "retail_price_next_steps";
+
+export function parseRetailListingPackSource(value: unknown): RetailListingPackSource | null {
+  return value === "retail_price_result" || value === "retail_price_next_steps" ? value : null;
+}
+
 export function getRetailListingPackCheckoutConfig() {
   const priceId = process.env.APT_RETAIL_PACK_PRICE_ID?.trim();
   const tax = process.env.APT_RETAIL_PACK_AUTOMATIC_TAX?.trim();

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { retailListingPackPath, type RetailListingPackSource } from "../../../lib/retailListingPackConfig";
 import { trackEvent } from "../../../lib/analytics";
 
 const nextSteps = [
@@ -18,7 +20,27 @@ const nextSteps = [
   },
 ];
 
-export function CalculatorNextSteps() {
+export function RetailListingPackLink({ children, source, className }: {
+  children: ReactNode;
+  source: RetailListingPackSource;
+  className?: string;
+}) {
+  return (
+    <Link
+      className={className}
+      href={{ pathname: retailListingPackPath, query: { source } }}
+      onClick={() => trackEvent("calculator_next_step_clicked", {
+        source_calculator: "retail-selling-price-calculator",
+        destination: "retail-listing-decision-pack",
+        placement: source,
+      })}
+    >
+      {children}
+    </Link>
+  );
+}
+
+export function CalculatorNextSteps({ showListingPack }: { showListingPack: boolean }) {
   return (
     <section className="card calculator-next-steps" aria-labelledby="calculator-next-steps-title">
       <div>
@@ -46,6 +68,12 @@ export function CalculatorNextSteps() {
           </Link>
         ))}
       </div>
+      {showListingPack && (
+        <p>
+          Considering a new listing? Check contribution after fees and promotions with the{" "}
+          <RetailListingPackLink source="retail_price_next_steps">Retail Listing Decision Pack</RetailListingPackLink>.
+        </p>
+      )}
     </section>
   );
 }

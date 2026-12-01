@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   getRetailListingPackCheckoutConfig,
+  parseRetailListingPackSource,
   retailListingPackAmount,
   retailListingPackSku,
   retailListingPackPath,
@@ -38,9 +39,10 @@ const messages: Record<string, string> = {
 };
 
 export default async function RetailListingPackPage({ searchParams }: {
-  searchParams: Promise<{ checkout?: string }>;
+  searchParams: Promise<{ checkout?: string; source?: string | string[] }>;
 }) {
-  const { checkout } = await searchParams;
+  const { checkout, source } = await searchParams;
+  const packSource = parseRetailListingPackSource(source);
   const message = typeof checkout === "string" && Object.hasOwn(messages, checkout) ? messages[checkout] : null;
   const available = Boolean(getRetailListingPackCheckoutConfig());
 
@@ -107,6 +109,7 @@ export default async function RetailListingPackPage({ searchParams }: {
           {message && <p role="status">{message}</p>}
           {available && checkout !== "complete" ? (
             <form method="post" action="/api/stripe/retail-listing-pack">
+              {packSource && <input type="hidden" name="source" value={packSource} />}
               <p><label><input name="businessAndDelivery" type="checkbox" value="yes" required /> I’m buying for a UK business and request immediate digital delivery after payment.</label></p>
               <p><button className="button" type="submit">Buy the workbook for £29</button></p>
             </form>

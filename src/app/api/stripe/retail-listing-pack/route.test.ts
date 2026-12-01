@@ -36,10 +36,13 @@ const price = {
   tax_behavior: "inclusive",
 };
 
-function checkout(consent = true) {
+function checkout(consent = true, source?: string) {
   return startCheckout(new Request("https://accountplanningtools.example/checkout", {
     method: "POST",
-    body: new URLSearchParams(consent ? { businessAndDelivery: "yes" } : {}),
+    body: new URLSearchParams({
+      ...(consent ? { businessAndDelivery: "yes" } : {}),
+      ...(source ? { source } : {}),
+    }),
   }));
 }
 
@@ -100,6 +103,20 @@ describe("retail pack checkout", () => {
       adaptive_pricing: { enabled: false },
       metadata: { apt_product: "apt-retail-listing-pack-v1", uk_business_delivery_consent: "yes" },
     }));
+  });
+
+  it.each(["retail_price_result", "retail_price_next_steps"])("keeps the calculator source %s on the Stripe session and retries", async (source) => {
+    await checkout(true, source);
+    expect(stripe.createSession).toHaveBeenCalledWith(expect.objectContaining({
+      metadata: expect.objectContaining({ apt_pack_source: source }),
+      cancel_url: `https://accountplanningtools.example/retail-listing-decision-pack?checkout=cancelled&source=${source}`,
+    }));
+    expect((await checkout(false, source)).headers.get("location")).toContain(`checkout=confirm&source=${source}`);
+  });
+
+  it("ignores unrecognised checkout sources", async () => {
+    await checkout(true, "unrecognised");
+    expect(stripe.createSession.mock.calls[0][0].metadata).not.toHaveProperty("apt_pack_source");
   });
 
   it("requires the buyer confirmation", async () => {
