@@ -9,6 +9,7 @@ import {
   retailListingPackPath,
   retailListingPackTitle,
 } from "../../lib/retailListingPackConfig";
+import { RetailListingSampleLink } from "../components/RetailListingSampleLink";
 import { JsonLd } from "../components/JsonLd";
 import { Hero } from "../components/Shell";
 import { breadcrumbJsonLd, MERCHANT_RETURN_POLICY_ID, REFUND_POLICY_PATH, seoMetadata, SITE_NAME, SITE_URL } from "../seo";
@@ -71,8 +72,11 @@ export default async function RetailListingPackPage({ searchParams }: {
           },
         },
       ]} />}
-      <Hero title={retailListingPackTitle}>
+      <Hero title={retailListingPackTitle}
+        actions={<RetailListingSampleLink className="button button-secondary" placement="workbook_page" />}
+      >
         <p>Work out what a retail listing could earn, which terms to negotiate and how the deal holds up if sales fall short. An Excel workbook for independent UK food and drink brands reviewing one product with one retailer.</p>
+        <p>In the free one-tab sample, change the sales volume and listing fee in the worked snack-brand example and see the effect on contribution.</p>
       </Hero>
 
       <section className="shell tool-layout" aria-label="Pack details">

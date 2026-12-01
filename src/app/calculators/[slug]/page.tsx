@@ -3,6 +3,7 @@ import {
   retailListingPackAmount,
   retailListingPackTitle,
 } from "../../../lib/retailListingPackConfig";
+import { RetailListingSampleLink } from "../../components/RetailListingSampleLink";
 import { ResourceMethodology } from "../../components/ResourceMethodology";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -218,12 +219,17 @@ export default async function CalculatorPage({
           <div id="calculator">
             <QuickCommercialCalculators
               only={calculator.id}
-              resultAction={showListingPack ? (
+              resultAction={isRetailSellingPrice ? (
                 <div>
                   <p className="tab-summary">Check what the listing could earn after promotions, rebates, delivery and fees.</p>
-                  <RetailListingPackLink className="button" source="retail_price_result">
-                    Get the {retailListingPackTitle} · £{retailListingPackAmount / 100}
-                  </RetailListingPackLink>
+                  <div className="hero-actions">
+                    <RetailListingSampleLink className="button button-secondary" placement="retail_price_result" />
+                    {showListingPack && (
+                      <RetailListingPackLink className="button" source="retail_price_result">
+                        Get the {retailListingPackTitle} · £{retailListingPackAmount / 100}
+                      </RetailListingPackLink>
+                    )}
+                  </div>
                 </div>
               ) : null}
             />

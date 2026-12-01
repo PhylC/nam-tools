@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { retailListingPackPath, type RetailListingPackSource } from "../../../lib/retailListingPackConfig";
 import { trackEvent } from "../../../lib/analytics";
+import { RetailListingSampleLink } from "../../components/RetailListingSampleLink";
 
 const nextSteps = [
   {
@@ -68,12 +69,12 @@ export function CalculatorNextSteps({ showListingPack }: { showListingPack: bool
           </Link>
         ))}
       </div>
-      {showListingPack && (
-        <p>
-          Considering a new listing? Check contribution after fees and promotions with the{" "}
-          <RetailListingPackLink source="retail_price_next_steps">Retail Listing Decision Pack</RetailListingPackLink>.
-        </p>
-      )}
+      <p>
+        Considering a new listing? <RetailListingSampleLink placement="retail_price_next_steps" /> to test how sales
+        volume and listing fees affect contribution.{showListingPack && (
+          <> For your own deal, see the <RetailListingPackLink source="retail_price_next_steps">Retail Listing Decision Pack</RetailListingPackLink>.</>
+        )}
+      </p>
     </section>
   );
 }

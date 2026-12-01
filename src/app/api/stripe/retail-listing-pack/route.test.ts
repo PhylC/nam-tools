@@ -105,7 +105,7 @@ describe("retail pack checkout", () => {
     }));
   });
 
-  it.each(["retail_price_result", "retail_price_next_steps"])("keeps the calculator source %s on the Stripe session and retries", async (source) => {
+  it.each(["retail_price_result", "retail_price_next_steps", "sample_workbook"])("keeps the workbook source %s on the Stripe session and retries", async (source) => {
     await checkout(true, source);
     expect(stripe.createSession).toHaveBeenCalledWith(expect.objectContaining({
       metadata: expect.objectContaining({ apt_pack_source: source }),
